@@ -1,3 +1,40 @@
+import { refs } from './js/refs';
+import { addTask, deleteTasks, initTasks } from './js/tasks';
+import { changeTheme, initTheme } from './js/theme-switcher';
+
+initTasks();
+initTheme();
+
+refs.form.addEventListener('submit', clickAdd);
+
+function clickAdd(event) {
+  event.preventDefault();
+  const title = event.target.elements.taskName.value.trim();
+  const description = event.target.elements.taskDescription.value.trim();
+
+  if (!title || !description) {
+    alert('Input can not be empty');
+    return;
+  }
+
+  const task = { title, description };
+
+  addTask(task);
+
+  refs.form.reset();
+}
+
+refs.list.addEventListener('click', event => {
+  if (event.target.nodeName !== 'BUTTON') {
+    return;
+  }
+  const value = event.target.nextElementSibling.textContent;
+
+  deleteTasks(value);
+});
+
+refs.changeThemeBtn.addEventListener('click', changeTheme);
+
 /*
   Створи список справ.
   На сторінці є два інпути які має вводиться назва і текст задачі.
